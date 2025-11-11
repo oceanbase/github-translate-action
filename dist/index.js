@@ -89,14 +89,10 @@ function main() {
         if (shouldAppendContent) {
             const title = translateTitle &&
                 originTitle !== translateTitle &&
-                [originTitle, translateTitle].join(TRANSLATE_TITLE_DIVING);
+                translateTitle;
             const body = translateComment &&
                 originComment !== translateComment &&
-                `${originComment}
-${TRANSLATE_DIVIDING_LINE}
----
-${translateComment}
-`;
+                `${translateComment}`;
             yield update(octokit, body || undefined, title || undefined);
         }
         else {
